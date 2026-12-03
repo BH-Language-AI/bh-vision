@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=bh-vision-eval-v3
-#SBATCH --account=project_465003647
+#SBATCH --account=<LUMI_PROJECT>  # submituj s: sbatch --account="$LUMI_PROJECT"
 #SBATCH --partition=dev-g
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -12,6 +12,7 @@
 # Upotreba: sbatch bh-vision-eval-v3.sbatch <job-dir> [adapter] [max-samples] [eval-jsonl] [outtag] [base]
 # Eval default v03-val; held-out: ... out/adapter-smo2b-v3 data/heldout-v01/eval.jsonl
 set -euo pipefail
+: "${LUMI_PROJECT:?postavi LUMI_PROJECT=<tvoj-LUMI-projekt>}"
 JOBDIR="${1:?upotreba: sbatch bh-vision-eval-v3.sbatch <job-dir> [adapter] [max-samples] [eval] [outtag]}"
 ADPART="${2:-out/adapter-smo2b-v1}"
 AD="/job/$ADPART"
@@ -26,10 +27,10 @@ TRCFLAG=""
 module purge
 module load Local-LAIF lumi-aif-singularity-bindings
 export SIF=/appl/local/laifs/containers/lumi-multitorch-latest.sif
-export PYLIBS=/scratch/project_465003647/bh-vision/pylibs
-export HF_HUB_CACHE=/scratch/project_465003647/bh-vision/hfcache
-export HF_DATASETS_CACHE=/scratch/project_465003647/bh-vision/hfds
-export TMPDIR=/scratch/project_465003647/bh-vision/tmp
+export PYLIBS=/scratch/$LUMI_PROJECT/bh-vision/pylibs
+export HF_HUB_CACHE=/scratch/$LUMI_PROJECT/bh-vision/hfcache
+export HF_DATASETS_CACHE=/scratch/$LUMI_PROJECT/bh-vision/hfds
+export TMPDIR=/scratch/$LUMI_PROJECT/bh-vision/tmp
 export SINGULARITYENV_HF_HUB_CACHE="$HF_HUB_CACHE"
 export SINGULARITYENV_HF_DATASETS_CACHE="$HF_DATASETS_CACHE"
 export SINGULARITYENV_TMPDIR="$TMPDIR"

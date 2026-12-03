@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=bh-vision-eval-base
-#SBATCH --account=project_465003647
+#SBATCH --account=<LUMI_PROJECT>  # submituj s: sbatch --account="$LUMI_PROJECT"
 #SBATCH --partition=dev-g
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -11,6 +11,7 @@
 # BH-Vision eval — adapter vs val set, rezultat u eval.json. Brz posao (10-30 min).
 # Upotreba: sbatch bh-vision-eval-base.sbatch <job-dir> [max-samples, default 0=svi] [eval-jsonl] [out-json]
 set -euo pipefail
+: "${LUMI_PROJECT:?postavi LUMI_PROJECT=<tvoj-LUMI-projekt>}"
 JOBDIR="${1:?upotreba: sbatch bh-vision-eval-base.sbatch <job-dir> [max-samples] [eval] [out]}"
 MAXN="${2:-0}"
 EVALJSON="${3:-data/synth3/val.jsonl}"
@@ -20,10 +21,10 @@ SYSTEM="${6:-}"
 module purge
 module load Local-LAIF lumi-aif-singularity-bindings
 export SIF=/appl/local/laifs/containers/lumi-multitorch-latest.sif
-export PYLIBS=/scratch/project_465003647/bh-vision/pylibs
-export HF_HUB_CACHE=/scratch/project_465003647/bh-vision/hfcache
-export HF_DATASETS_CACHE=/scratch/project_465003647/bh-vision/hfds
-export TMPDIR=/scratch/project_465003647/bh-vision/tmp
+export PYLIBS=/scratch/$LUMI_PROJECT/bh-vision/pylibs
+export HF_HUB_CACHE=/scratch/$LUMI_PROJECT/bh-vision/hfcache
+export HF_DATASETS_CACHE=/scratch/$LUMI_PROJECT/bh-vision/hfds
+export TMPDIR=/scratch/$LUMI_PROJECT/bh-vision/tmp
 export SINGULARITYENV_HF_HUB_CACHE="$HF_HUB_CACHE"
 export SINGULARITYENV_HF_DATASETS_CACHE="$HF_DATASETS_CACHE"
 export SINGULARITYENV_TMPDIR="$TMPDIR"
